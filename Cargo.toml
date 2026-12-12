@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/netmon-core", "crates/netmon-service", "app/src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+chrono = "0.4"
+parking_lot = "0.12"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "net", "io-util"] }
+windows = "0.62"
+windows-numerics = "0.3"
+windows-service = "0.8"
+netmon-core = { path = "crates/netmon-core" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

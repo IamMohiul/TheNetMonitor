@@ -1,0 +1,35 @@
+[package]
+name = "netmon-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TheNetMonitor background service: per-app traffic capture, history, data limit"
+
+[[bin]]
+name = "netmon-service"
+path = "src/main.rs"
+
+[dependencies]
+netmon-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+parking_lot.workspace = true
+tokio.workspace = true
+windows-service.workspace = true
+rusqlite = { version = "0.44", features = ["bundled"] }
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "native-tls", "hostname"] }
+
+[dependencies.windows]
+workspace = true
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Etw",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+]
